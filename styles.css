@@ -1,0 +1,231 @@
+:root {
+  --ink: #172421;
+  --ink-soft: #40514c;
+  --paper: #f7f6f1;
+  --paper-deep: #eeeae1;
+  --green: #1d5a4c;
+  --green-dark: #143e35;
+  --coral: #e36f5d;
+  --coral-soft: #f8ddd5;
+  --gold: #d6a64c;
+  --line: #dfe3dc;
+  --white: #fffefa;
+  --shadow: 0 18px 48px rgba(38, 55, 48, .09);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Be Vietnam Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+.app-shell { min-height: 100vh; overflow: hidden; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(22px, 6vw, 92px); border-bottom: 1px solid rgba(55, 73, 65, .1); background: rgba(247,246,241,.88); backdrop-filter: blur(14px); position: sticky; z-index: 10; top: 0; }
+.brand { display: flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--green); color: #f4e9c7; display: grid; place-items: center; font: 24px/1 "Noto Serif SC", serif; }
+.brand strong { display: block; letter-spacing: .13em; font-size: 12px; }
+.brand small { display: block; color: #87918c; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+.topbar-actions { display: flex; align-items: center; gap: 20px; }
+.streak { color: #63706b; font-size: 12px; font-weight: 600; }
+.streak-dot { width: 7px; height: 7px; display: inline-block; border-radius: 99px; background: var(--coral); box-shadow: 0 0 0 4px var(--coral-soft); margin-right: 5px; }
+.icon-button, .avatar { border: 0; background: transparent; color: var(--ink-soft); }
+.icon-button { font-size: 20px; transform: rotate(-42deg); }
+.avatar { width: 31px; height: 31px; border: 1px solid #cbd3cd; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.page-wrap { width: min(1200px, calc(100% - 44px)); margin: 0 auto; }
+.hero-grid { min-height: 467px; display: grid; grid-template-columns: 45% 55%; align-items: center; border-bottom: 1px solid var(--line); }
+.hero-copy { padding: 68px 0 65px; }
+.eyebrow { color: var(--coral); letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+.eyebrow > span { height: 6px; width: 6px; display: inline-block; background: var(--coral); border-radius: 99px; margin-right: 7px; vertical-align: 1px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 700 clamp(42px, 5vw, 68px)/1.13 "Noto Serif SC", serif; letter-spacing: -.06em; margin: 19px 0 18px; }
+h1 em { color: var(--green); font-style: normal; }
+.hero-intro { color: var(--ink-soft); font-size: 14px; line-height: 1.8; width: min(390px, 90%); }
+.hero-actions { display: flex; align-items: center; gap: 27px; margin: 27px 0 31px; }
+.primary-button { border: 0; background: var(--green); color: #fff; border-radius: 7px; padding: 13px 17px; font-weight: 700; font-size: 12px; box-shadow: 0 10px 18px rgba(29,90,76,.18); transition: .2s; }
+.primary-button:hover { background: var(--green-dark); transform: translateY(-2px); }
+.primary-button span { font-size: 18px; line-height: 0; margin-left: 15px; vertical-align: -2px; }
+.text-button { border: 0; background: transparent; color: var(--ink-soft); font-size: 12px; padding: 5px 0; }
+.text-button span { margin-left: 7px; color: var(--coral); font-size: 17px; }
+.progress-note { display: flex; gap: 12px; align-items: center; font-size: 10px; color: #82908a; }
+.progress-note strong { color: var(--green); }
+.progress-track { width: 84px; height: 4px; background: #dfe6df; border-radius: 9px; overflow: hidden; }
+.progress-track i { display: block; width: 12%; height: 100%; background: var(--coral); }
+.hero-art { height: 100%; min-height: 467px; position: relative; overflow: hidden; background: linear-gradient(155deg, #e5eee4 0%, #f7f2e7 70%); }
+.hero-art:before { content: ""; position: absolute; inset: 0; opacity: .18; background-image: radial-gradient(#b8bba9 1px, transparent 1px); background-size: 17px 17px; mask-image: linear-gradient(100deg, transparent, black 70%); }
+.sun { position: absolute; width: 117px; height: 117px; background: #e5ad60; border-radius: 50%; right: 29%; top: 66px; opacity: .84; }
+.moon-stamp { position: absolute; z-index: 3; right: 12%; top: 57px; color: #fff6dc; border: 1px solid rgba(255,246,220,.7); width: 43px; height: 43px; text-align: center; padding-top: 5px; font: 17px/13px "Noto Serif SC"; transform: rotate(8deg); }
+.moon-stamp small { font-size: 9px; }
+.mountain { position: absolute; bottom: 50px; transform: rotate(45deg) skew(-10deg, -10deg); border-radius: 16px 0 0 0; }
+.mountain-back { width: 345px; height: 345px; left: 24%; background: #abc5b5; opacity: .76; }
+.mountain-front { width: 300px; height: 300px; left: 54%; bottom: 13px; background: #386e60; opacity: .93; }
+.hero-calligraphy { position: absolute; z-index: 4; right: 16%; bottom: 112px; font: 900 139px/1 "Noto Serif SC"; color: rgba(255,249,229,.77); text-shadow: 2px 3px 0 rgba(28,70,59,.22); }
+.river { position: absolute; z-index: 5; bottom: 0; left: 0; width: 100%; height: 106px; background: rgba(229, 241, 231, .65); clip-path: polygon(0 69%, 17% 49%, 32% 63%, 52% 33%, 72% 61%, 100% 20%, 100% 100%, 0 100%); }
+.hero-caption { position: absolute; z-index: 6; left: 29px; bottom: 25px; font: 18px/1.8 "Noto Serif SC", serif; color: #164f42; letter-spacing: .05em; }
+.hero-caption span { font-size: 13px; opacity: .66; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr) 1.6fr; gap: 12px; margin: 25px 0 66px; }
+.stat-card, .study-tip { min-height: 78px; background: rgba(255,254,250,.7); border: 1px solid #e4e6de; border-radius: 8px; display: flex; align-items: center; padding: 16px; gap: 12px; }
+.stat-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; font-size: 15px; font-weight: 700; }
+.stat-icon.coral { color: var(--coral); background: var(--coral-soft); font-size: 22px; }
+.stat-icon.blue { color: #4b8c98; background: #e0eff0; font-family: "Noto Serif SC"; }
+.stat-icon.gold { color: #b08025; background: #f7ebc9; }
+.stat-card strong { display: block; font-size: 18px; line-height: 1.1; }
+.stat-card div span { color: #87918c; display: block; font-size: 10px; margin-top: 5px; }
+.study-tip { background: #eff3e9; border-color: #dbe4d8; padding-left: 21px; }
+.tip-spark { font-size: 20px; color: var(--gold); }
+.study-tip strong { font-size: 11px; }
+.study-tip p { color: #6e7e75; font-size: 11px; margin-top: 5px; }
+.section-block { margin-bottom: 28px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 23px; }
+h2 { font: 600 31px/1.2 "Noto Serif SC", serif; letter-spacing: -.05em; margin-top: 8px; }
+.heading-note { color: #84918b; font-size: 11px; }
+.heading-note span { color: var(--coral); font-size: 16px; margin-left: 4px; }
+.poem-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.poem-tab { border: 1px solid var(--line); background: transparent; padding: 17px 19px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left; border-radius: 8px; color: var(--ink); transition: .2s; }
+.poem-tab:hover { border-color: #b9ccc2; background: #fbfcf8; }
+.poem-tab.active { background: var(--green); border-color: var(--green); color: white; box-shadow: 0 10px 22px rgba(29,90,76,.16); }
+.tab-number { font-size: 11px; color: #9ca8a1; align-self: start; }
+.poem-tab.active .tab-number, .poem-tab.active small { color: #a9c8bb; }
+.poem-tab b { font: 19px "Noto Serif SC", serif; display: block; }
+.poem-tab small { display: block; font-size: 10px; color: #89958f; margin-top: 3px; }
+.tab-arrow { font-size: 20px; color: var(--coral); }
+.lesson-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 18px; align-items: stretch; }
+.poem-panel, .character-panel, .practice-card { border: 1px solid var(--line); background: var(--white); border-radius: 9px; }
+.poem-panel { padding: 26px 30px 25px; min-height: 610px; }
+.panel-topline { display: flex; justify-content: space-between; align-items: center; }
+.panel-actions { display: flex; gap: 14px; align-items: center; }
+.translation-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #e1e6de; border-radius: 5px; background: #f4f6f0; }
+.translation-type { border: 0; border-radius: 3px; padding: 4px 7px; color: #84918a; background: transparent; font-size: 9px; }
+.translation-type.active { color: var(--green); background: white; box-shadow: 0 1px 4px rgba(39, 58, 48, .09); font-weight: 800; }
+.pill { display: inline-flex; background: var(--coral-soft); color: #b85142; border-radius: 99px; padding: 6px 10px; font-size: 10px; font-weight: 800; letter-spacing: .05em; }
+.small-action { border: 0; color: #76857d; background: transparent; font-size: 10px; font-weight: 700; }
+.poem-title-row { display: flex; justify-content: space-between; margin-top: 20px; padding-bottom: 17px; border-bottom: 1px solid #ecede7; }
+.poem-title-row h2 { margin: 0; font-size: 27px; }
+.poem-title-row p { color: #919b94; margin-top: 5px; font-size: 10px; }
+.poem-title-row a { color: var(--green); text-decoration: none; font-weight: 700; }
+.vertical-seal { display: grid; place-items: center; width: 35px; height: 45px; color: var(--coral); border: 1px solid #e6a59b; font: 14px/13px "Noto Serif SC"; }
+.poem-lines { padding: 15px 0 10px; }
+.poem-line-wrap { border-bottom: 1px dashed #eaede6; }
+.poem-line { display: flex; justify-content: space-between; align-items: center; min-height: 43px; font: 22px "Noto Serif SC", serif; letter-spacing: .07em; }
+.poem-line > span { display: inline-flex; }
+.hanzi { padding: 5px 2px; border-radius: 4px; cursor: pointer; transition: .16s; }
+.hanzi:hover { background: #f8ddd5; color: #b85242; }
+.hanzi.selected { color: var(--coral); background: #faebe6; }
+.punct { padding: 5px 0; color: #687872; }
+.line-number { color: #bec8c0; font: 9px "Be Vietnam Pro"; letter-spacing: 0; }
+.line-translation { display: none; color: #81918a; font: 11px/1.6 "Be Vietnam Pro", sans-serif; letter-spacing: 0; padding: 0 0 9px 2px; }
+.poem-lines.show-translation .line-translation { display: block; }
+.line-hint { color: #94a099; font-size: 10px; margin-top: 12px; }
+.hint-dot { display: inline-block; width: 6px; height: 6px; background: var(--coral); border-radius: 50%; margin-right: 6px; }
+.character-panel { padding: 26px 25px; background: #fbfbf7; }
+.char-index { color: #a0aaa4; font-size: 10px; }
+.character-heading { display: flex; justify-content: space-between; align-items: start; margin: 16px 0 12px; }
+.big-character { color: var(--green); font: 86px/.9 "Noto Serif SC", serif; letter-spacing: -.1em; }
+.char-reading { display: flex; align-items: baseline; gap: 8px; margin-top: 9px; }
+.char-reading strong { color: var(--coral); font-size: 14px; }
+.char-reading span { color: #8d9992; font-size: 10px; }
+.dictionary-link { color: var(--green); font-size: 9px; text-decoration: none; font-weight: 700; }
+.bookmark { border: 0; background: transparent; color: #c5cbc4; font-size: 26px; line-height: 1; }
+.bookmark.saved { color: var(--coral); }
+.writer-box { position: relative; display: grid; place-items: center; background: #f1f3ed; border-radius: 8px; height: 216px; overflow: hidden; }
+.writer-box:before { content: ""; position: absolute; inset: 20px; background: linear-gradient(90deg, transparent 49.6%, #d9ded6 50%, transparent 50.4%), linear-gradient(0deg, transparent 49.6%, #d9ded6 50%, transparent 50.4%); opacity: .55; }
+.character-target { z-index: 1; width: 190px; height: 190px; display: grid; place-items: center; font: 130px/1 "Noto Serif SC", serif; color: #c3ccc2; }
+.character-target span { font: 10px "Be Vietnam Pro"; color: #9ca8a0; }
+.start-dot { position: absolute; z-index: 4; left: var(--dot-x, 50%); top: var(--dot-y, 23%); width: 17px; height: 17px; padding: 0; border: 2px solid #fff8ef; background: var(--coral); color: transparent; border-radius: 50%; box-shadow: 0 0 0 4px rgba(227,111,93,.2), 0 3px 7px rgba(92,58,48,.18); transform: translate(-50%, -50%); cursor: pointer; animation: dot-pulse 1.8s ease-in-out infinite; }
+.start-dot:hover { transform: translate(-50%, -50%) scale(1.16); }
+.start-dot.is-hidden { opacity: 0; pointer-events: none; animation: none; }
+@keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(227,111,93,.16), 0 3px 7px rgba(92,58,48,.18); } 50% { box-shadow: 0 0 0 7px rgba(227,111,93,.04), 0 3px 7px rgba(92,58,48,.18); } }
+.writer-guide { position: absolute; bottom: 8px; z-index: 2; font-size: 9px; color: #9ba79f; }
+.writer-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+.control-button { border: 1px solid #dce2da; background: #fff; color: #61716a; border-radius: 5px; padding: 9px; font-size: 10px; font-weight: 700; }
+.control-button.filled { color: white; background: var(--coral); border-color: var(--coral); }
+.char-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 18px 0 14px; border-bottom: 1px solid #e6eae2; }
+.char-facts div { border-right: 1px solid #e1e5dd; padding-left: 8px; }
+.char-facts div:first-child { padding-left: 0; }
+.char-facts div:last-child { border-right: 0; }
+.char-facts span, .char-facts strong { display: block; font-size: 9px; }
+.char-facts span { color: #9ba69f; margin-bottom: 5px; }
+.char-facts strong { color: #53635b; font-weight: 700; }
+.memory-box { display: flex; gap: 9px; padding-top: 14px; }
+.memory-icon { color: var(--gold); font-size: 16px; }
+.memory-box small { color: var(--coral); font-size: 9px; font-weight: 800; }
+.memory-box p { color: #65746c; font-size: 10px; line-height: 1.65; margin-top: 3px; }
+.practice-section { margin: 65px 0 68px; }
+.section-heading.compact { margin-bottom: 21px; }
+.practice-heading-actions { display: flex; align-items: center; gap: 16px; }
+.review-modes { display: inline-flex; gap: 3px; padding: 3px; background: #edf1eb; border-radius: 6px; }
+.review-mode-button { border: 0; border-radius: 4px; padding: 6px 9px; color: #819089; background: transparent; font-size: 10px; font-weight: 700; }
+.review-mode-button.active { color: var(--green); background: white; box-shadow: 0 1px 4px rgba(39, 58, 48, .08); }
+.practice-score { color: var(--coral); font-size: 11px; font-weight: 800; }
+.practice-score span { font-size: 21px; }
+.review-toggle { border: 1px solid var(--green); border-radius: 5px; padding: 9px 13px; background: var(--green); color: white; font-size: 10px; font-weight: 800; transition: .2s; }
+.review-toggle:hover { background: var(--green-dark); transform: translateY(-1px); }
+.practice-card { padding: 20px 28px 25px; }
+.practice-progress { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 13px; color: #a5afa9; font-size: 10px; }
+.practice-progress > span:first-child { color: var(--green); font-size: 12px; font-weight: 800; }
+.practice-progress > span:last-child { text-align: right; }
+.practice-progress > div { display: flex; align-items: center; gap: 12px; }
+.mini-progress { height: 4px; border-radius: 8px; background: #e5eae3; flex: 1; overflow: hidden; }
+.mini-progress i { display: block; background: var(--coral); width: 20%; height: 100%; transition: width .2s; }
+.practice-progress small { font-size: 9px; white-space: nowrap; }
+.quiz-content { display: flex; align-items: center; justify-content: center; gap: clamp(50px, 10vw, 130px); padding: 36px 0 31px; }
+.quiz-prompt { text-align: center; min-width: 130px; }
+.prompt-label { color: #98a39c; font-size: 9px; }
+.quiz-prompt h3 { font: 500 38px "Noto Serif SC", serif; color: var(--green); margin: 8px 0 2px; }
+.quiz-prompt p { color: var(--coral); font-size: 11px; }
+.quiz-prompt.translation-question { min-width: min(440px, 42vw); }
+.quiz-prompt.translation-question h3 { font: 500 24px/1.45 "Noto Serif SC", serif; }
+.quiz-prompt.translation-question p { color: #89978f; font-size: 10px; }
+.quiz-options { display: grid; grid-template-columns: repeat(2, 90px); gap: 9px; }
+.quiz-options.translation-options { grid-template-columns: 1fr; width: min(440px, 100%); gap: 10px; }
+.quiz-option { height: 73px; border: 1px solid #dbe2da; border-radius: 7px; background: #fcfcf9; color: var(--ink); font: 34px "Noto Serif SC", serif; transition: .15s; }
+.quiz-option:hover { border-color: var(--coral); transform: translateY(-2px); }
+.quiz-option.translation-option { width: 100%; height: auto; min-height: 58px; padding: 11px 15px; font: 500 13px/1.5 "Be Vietnam Pro", sans-serif; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.quiz-option.correct { border-color: var(--green); background: #e7f1e8; color: var(--green); }
+.quiz-option.wrong { border-color: var(--coral); background: #fbebe5; color: var(--coral); }
+.quiz-result { min-height: 17px; color: var(--green); text-align: center; font-size: 11px; font-weight: 700; }
+.quiz-result.bad { color: var(--coral); }
+.review-complete { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--green); font-size: 12px; text-align: center; padding: 22px 0 5px; }
+.review-complete[hidden] { display: none; }
+.review-complete span { color: #89978f; font-size: 10px; }
+body.review-mode { background: #eef2ea; }
+body.review-mode .hero-grid, body.review-mode .stats-row, body.review-mode .section-block, body.review-mode .lesson-grid, body.review-mode .footer { display: none; }
+body.review-mode .page-wrap { width: min(920px, calc(100% - 44px)); }
+body.review-mode .practice-section { min-height: calc(100vh - 82px); margin: 0; padding: 70px 0 80px; }
+body.review-mode .practice-card { box-shadow: var(--shadow); }
+body.review-mode .review-toggle { background: transparent; color: var(--green); }
+.footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 23px 0 35px; color: #9aa59e; font: 11px "Noto Serif SC", serif; }
+
+@media (max-width: 820px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding: 54px 0 45px; }
+  .hero-art { min-height: 340px; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .study-tip { grid-column: 1 / -1; }
+  .lesson-grid { grid-template-columns: 1fr; }
+  .poem-panel { min-height: auto; }
+  .character-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .character-panel > .panel-topline, .character-panel > .character-heading, .character-panel > .char-facts, .character-panel > .memory-box { grid-column: 1 / -1; }
+  .writer-box { grid-column: 1; }
+  .writer-controls { grid-column: 2; align-self: end; }
+}
+@media (max-width: 560px) {
+  .topbar { padding: 0 18px; }
+  .streak { display: none; }
+  .page-wrap { width: min(100% - 30px, 1200px); }
+  h1 { font-size: 44px; }
+  .hero-art { min-height: 285px; }
+  .hero-calligraphy { font-size: 110px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .study-tip { grid-column: 1 / -1; }
+  .section-heading { align-items: start; gap: 12px; flex-direction: column; }
+  .panel-topline { align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .panel-actions { gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .practice-heading-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .quiz-option.translation-option { width: min(100%, 390px); }
+  .poem-tabs { grid-template-columns: 1fr; }
+  .poem-panel { padding: 22px 17px; }
+  .poem-line { font-size: 18px; min-height: 41px; }
+  .poem-line .line-number { display: none; }
+  .character-panel { display: block; padding: 22px 17px; }
+  .writer-controls { margin-bottom: 17px; }
+  .quiz-content { gap: 24px; flex-direction: column; }
+  .footer { font-size: 9px; }
+}

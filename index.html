@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14231f" />
+    <title>Hành Lộ Nan · Nhớ mặt chữ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Trang chủ">
+          <span class="brand-mark">文</span>
+          <span>
+            <strong>HÀNH LỘ NAN</strong>
+            <small>học chữ qua thơ</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="streak"><span class="streak-dot"></span> 3 ngày liên tiếp</span>
+          <button class="icon-button" id="sound-toggle" type="button" aria-label="Bật tắt âm thanh">◖</button>
+          <button class="avatar" type="button" aria-label="Hồ sơ">H</button>
+        </div>
+      </header>
+
+      <main id="top" class="page-wrap">
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> LỘ TRÌNH HỌC CHỮ · 01 / 03</div>
+            <h1>Đi qua gian nan,<br /><em>nhớ từng nét chữ.</em></h1>
+            <p class="hero-intro">Khám phá ba bài thơ của Lý Bạch bằng cách nhìn, nghe và tự tay viết lại từng chữ Hán.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="continue-button" type="button">Tiếp tục bài học <span>→</span></button>
+              <button class="text-button" id="scroll-poems" type="button">Xem toàn bộ bài thơ <span>↓</span></button>
+            </div>
+            <div class="progress-note"><span class="progress-track"><i></i></span><span><strong>12%</strong> lộ trình đã hoàn thành</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="moon-stamp">行<br /><small>路</small></div>
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-front"></div>
+            <div class="hero-calligraphy">路</div>
+            <div class="river"></div>
+            <div class="hero-caption">山重水複疑無路<br /><span>柳暗花明又一村</span></div>
+          </div>
+        </section>
+
+        <section class="stats-row" aria-label="Tiến độ học tập">
+          <div class="stat-card"><span class="stat-icon coral">▱</span><div><strong>3</strong><span>bài thơ</span></div></div>
+          <div class="stat-card"><span class="stat-icon blue">字</span><div><strong id="learned-count">24</strong><span>chữ đã học</span></div></div>
+          <div class="stat-card"><span class="stat-icon gold">✦</span><div><strong>05:20</strong><span>thời gian hôm nay</span></div></div>
+          <div class="study-tip"><span class="tip-spark">✳</span><div><strong>Mẹo nhỏ hôm nay</strong><p>Đọc thành tiếng trước khi bắt đầu viết.</p></div></div>
+        </section>
+
+        <section class="section-block" id="poems">
+          <div class="section-heading">
+            <div><div class="eyebrow">BẢN ĐỒ BÀI HỌC</div><h2>Ba khúc hành trình</h2></div>
+            <span class="heading-note">Chọn một bài để bắt đầu <span>↗</span></span>
+          </div>
+          <div class="poem-tabs" role="tablist" aria-label="Chọn bài thơ">
+            <button class="poem-tab active" data-poem="0" role="tab" type="button"><span class="tab-number">01</span><span><b>其一</b><small>Gian nan trước mắt</small></span><span class="tab-arrow">↗</span></button>
+            <button class="poem-tab" data-poem="1" role="tab" type="button"><span class="tab-number">02</span><span><b>其二</b><small>Đường rộng như trời xanh</small></span><span class="tab-arrow">↗</span></button>
+            <button class="poem-tab" data-poem="2" role="tab" type="button"><span class="tab-number">03</span><span><b>其三</b><small>Giữ mình giữa thế gian</small></span><span class="tab-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="lesson-grid" aria-live="polite">
+          <div class="poem-panel">
+            <div class="panel-topline"><span class="pill" id="poem-badge">其一 · 01</span><div class="panel-actions"><div class="translation-switch" role="group" aria-label="Loại bản dịch"><button class="translation-type active" data-translation-type="poetic" type="button">Dịch thơ</button><button class="translation-type" data-translation-type="literal" type="button">Dịch nghĩa</button></div><button class="small-action" id="translation-toggle" type="button">Ẩn bản dịch</button><button class="small-action" id="speak-poem" type="button">▶ Nghe đọc</button></div></div>
+            <div class="poem-title-row"><div><h2 id="poem-title">行路難 · 其一</h2><p id="poem-subtitle">Con đường gian nan · 12 câu · <a id="poem-source" href="https://www.thivien.net/L%C3%BD-B%E1%BA%A1ch/H%C3%A0nh-l%E1%BB%99-nan-k%E1%BB%B3-1/poem-FOvItidPjMKModgAy49buw" target="_blank" rel="noreferrer">Thi Viện ↗</a></p></div><span class="vertical-seal">李<br />白</span></div>
+            <div class="poem-lines" id="poem-lines"></div>
+            <div class="line-hint"><span class="hint-dot"></span> Chạm vào một chữ để học viết và ghi nhớ</div>
+          </div>
+
+          <aside class="character-panel" id="character-panel">
+            <div class="panel-topline"><span class="eyebrow">CHỮ ĐANG HỌC</span><span class="char-index" id="char-index">01 / 82</span></div>
+            <div class="character-heading"><div><div class="big-character" id="big-character">金</div><div class="char-reading"><strong id="char-pinyin">jīn</strong><span id="char-meaning">kim · vàng</span><a id="dictionary-link" class="dictionary-link" href="https://hvdic.thivien.net/whv/%E9%87%91" target="_blank" rel="noreferrer">Tra nghĩa ↗</a></div></div><button class="bookmark" id="bookmark-button" type="button" aria-label="Lưu chữ">♡</button></div>
+            <div class="writer-box"><div id="character-target" class="character-target"><span>Đang tải nét chữ…</span></div><button class="start-dot" id="start-dot" type="button" aria-label="Bắt đầu luyện viết">●</button><div class="writer-guide">Chạm chấm đỏ để bắt đầu viết</div></div>
+            <div class="writer-controls"><button class="control-button" id="animate-button" type="button">↻ Xem lại</button><button class="control-button filled" id="quiz-button" type="button">✎ Tự viết</button></div>
+            <div class="char-facts"><div><span>Âm Hán-Việt</span><strong id="char-vietnamese">kim</strong></div><div><span>Số nét</span><strong id="stroke-count">—</strong></div><div><span>Loại chữ</span><strong id="char-category">Tượng hình</strong></div></div>
+            <div class="memory-box"><span class="memory-icon">✦</span><div><small>Gợi nhớ</small><p id="char-memory">金 giống như mái nhà có vật quý bên dưới — hãy nhớ “vàng” nằm trong khung.</p></div></div>
+          </aside>
+        </section>
+
+        <section class="practice-section" id="practice">
+          <div class="section-heading compact"><div><div class="eyebrow">ÔN TẬP TOÀN BỘ</div><h2 id="practice-title">Nhớ mặt chữ</h2></div><div class="practice-heading-actions"><div class="review-modes" role="tablist" aria-label="Chế độ ôn tập"><button class="review-mode-button active" data-review-mode="characters" type="button">Mặt chữ</button><button class="review-mode-button" data-review-mode="translations" type="button">Bản dịch</button></div><span class="practice-score"><span id="score">0</span> / <span id="score-total">0</span> điểm</span><button class="review-toggle" id="review-toggle" type="button">Bắt đầu kiểm tra</button></div></div>
+          <div class="practice-card">
+            <div class="practice-progress"><span id="quiz-step">01</span><div><span class="mini-progress"><i id="quiz-progress"></i></span><small><span id="quiz-total-label">0</span> chữ trong đề</small></div><span id="quiz-total-end">00</span></div>
+            <div class="quiz-content"><div class="quiz-prompt" id="quiz-prompt"><span class="prompt-label">Chọn chữ đúng với âm</span><h3 id="quiz-pinyin">jīn</h3><p id="quiz-meaning">kim · vàng</p></div><div class="quiz-options" id="quiz-options"></div></div>
+            <div class="quiz-result" id="quiz-result" role="status"></div>
+            <div class="review-complete" id="review-complete" hidden><strong>Đã đi hết toàn bộ từ vựng.</strong><span id="review-summary"></span></div>
+          </div>
+        </section>
+
+        <footer class="footer"><span>山高水長 · học chậm mà chắc</span><span>行路難 · 李白</span></footer>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/hanzi-writer@3.7.2/dist/hanzi-writer.min.js'"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js" onerror="this.onerror=null;this.src='https://unpkg.com/pinyin-pro@3.18.2/dist/index.js'"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
